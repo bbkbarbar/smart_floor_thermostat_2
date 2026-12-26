@@ -1,7 +1,7 @@
 # Smart Floor Thermostat 2
 
 <p align="center">
-  <img src="custom_components/smart_floor_thermostat/brand/icon.png" alt="Smart Floor Thermostat logo" width="128">
+  <img src="custom_components/smart_floor_thermostat_2/brand/icon.png" alt="Smart Floor Thermostat logo" width="128">
 </p>
 
 Egy egyedi **Home Assistant** integráció (`custom_component`) kifejezetten **nagy tehetetlenségű padlófűtéshez** és **eltérő árszabású időszakokat** (pl. kedvezőbb és drágább tarifa-időszakokat) figyelő rendszerekhez. Teljesen MQTT- és extra hardvermentesen, közvetlenül a Home Assistant saját entitásait használja.
