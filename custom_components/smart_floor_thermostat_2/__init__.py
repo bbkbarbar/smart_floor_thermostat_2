@@ -12,7 +12,7 @@ from .const import (
     DEFAULT_OVERHEAT_BOOST,
 )
 
-PLATFORMS: list[Platform] = [Platform.CLIMATE, Platform.NUMBER]
+PLATFORMS: list[Platform] = [Platform.CLIMATE, Platform.NUMBER, Platform.SENSOR]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
@@ -21,7 +21,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     hass.data[DOMAIN][entry.entry_id] = {
         "overheat": float(cfg.get(CONF_OVERHEAT, DEFAULT_OVERHEAT)),
         "overheat_boost": float(cfg.get(CONF_OVERHEAT_BOOST, DEFAULT_OVERHEAT_BOOST)),
+        "effective_target": None,
         "callbacks": [],
+        "sensor_callbacks": [],
     }
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)

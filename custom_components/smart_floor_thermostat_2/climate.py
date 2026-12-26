@@ -62,7 +62,7 @@ class SmartFloorThermostat(ClimateEntity, RestoreEntity):
     """Okos padlófűtés termosztát kedvező árszabású időszak és Boost preset kezeléssel."""
 
     _attr_has_entity_name = True
-    _attr_translation_key = "smart_floor_thermostat"
+    _attr_translation_key = "smart_floor_thermostat_2"
     _attr_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_hvac_modes = [HVACMode.AUTO, HVACMode.HEAT, HVACMode.OFF]
     _attr_supported_features = (
@@ -135,6 +135,7 @@ class SmartFloorThermostat(ClimateEntity, RestoreEntity):
 
         self._read_current_temp()
         await self._async_control_heating()
+        self._sync_effective_target()
 
     async def async_will_remove_from_hass(self) -> None:
         for unsub in self._unsubs:
@@ -209,12 +210,23 @@ class SmartFloorThermostat(ClimateEntity, RestoreEntity):
             "cheap_power_active": self._is_cheap_power,
         }
 
+    def _sync_effective_target(self) -> None:
+        shared = self.hass.data.get(DOMAIN, {}).get(self._entry_id)
+        if not shared:
+            return
+        eff = self._effective_target
+        if shared.get("effective_target") != eff:
+            shared["effective_target"] = eff
+            for cb in shared.get("sensor_callbacks", []):
+                cb()
+
     async def async_set_hvac_mode(self, hvac_mode: HVACMode) -> None:
         if hvac_mode == HVACMode.OFF:
             self._enabled = False
         elif hvac_mode in (HVACMode.HEAT, HVACMode.AUTO):
             self._enabled = True
         await self._async_control_heating(force=True)
+        self._sync_effective_target()
         self.async_write_ha_state()
 
     async def async_set_temperature(self, **kwargs: Any) -> None:
@@ -222,6 +234,7 @@ class SmartFloorThermostat(ClimateEntity, RestoreEntity):
             return
         self._target_temp = float(temp)
         await self._async_control_heating(force=True)
+        self._sync_effective_target()
         self.async_write_ha_state()
 
     async def async_set_preset_mode(self, preset_mode: str) -> None:
@@ -229,6 +242,7 @@ class SmartFloorThermostat(ClimateEntity, RestoreEntity):
             return
         self._preset_mode = preset_mode
         await self._async_control_heating(force=True)
+        self._sync_effective_target()
         self.async_write_ha_state()
 
     def _read_current_temp(self) -> None:
@@ -248,16 +262,19 @@ class SmartFloorThermostat(ClimateEntity, RestoreEntity):
             self.hass.async_create_task(self._async_control_heating())
         elif entity_id == self._cheap_power_entity_id:
             self.hass.async_create_task(self._async_control_heating())
+        self._sync_effective_target()
         self.async_write_ha_state()
 
     @callback
     def _async_periodic_check(self, now) -> None:
         self.hass.async_create_task(self._async_control_heating())
+        self._sync_effective_target()
         self.async_write_ha_state()
 
     @callback
     def _async_periodic_check_now(self) -> None:
         self.hass.async_create_task(self._async_control_heating(force=True))
+        self._sync_effective_target()
         self.async_write_ha_state()
 
     async def _async_control_heating(self, force: bool = False) -> None:
