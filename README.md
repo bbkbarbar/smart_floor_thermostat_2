@@ -1,6 +1,10 @@
 # Smart Floor Thermostat 2
 
-Egyéni Home Assistant integráció padlófűtés vezérléséhez, kedvező árszabású időszak (pl. vezérelt / H-tarifa) alapú túlfűtéssel (`overheat`) és külső automatizmusokból szabadon állítható paraméterekkel.
+<p align="center">
+  <img src="custom_components/smart_floor_thermostat/brand/icon.png" alt="Smart Floor Thermostat logo" width="128">
+</p>
+
+Egyéni Home Assistant integráció padlófűtés vezérléséhez, kedvező árszabású időszak alapú túlfűtéssel (`overheat`) és külső automatizmusokból szabadon állítható paraméterekkel.
 
 Ez a projekt a [`smart_floor_thermostat`](https://github.com/bbkbarbar/smart_floor_thermostat) továbbfejlesztett, letisztult változata, amelyben a beépített éjszakai/nappali időablak-kezelés kikerült a komponensből, így a teljes időzítési és külső hőmérséklet-függő logika Home Assistant automatizmusokban tartható.
 
