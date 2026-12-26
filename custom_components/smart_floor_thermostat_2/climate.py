@@ -190,12 +190,11 @@ class SmartFloorThermostat(ClimateEntity, RestoreEntity):
     @property
     def _active_overheat(self) -> float:
         shared = self.hass.data[DOMAIN][self._entry_id]
-        # Boost mód: tarifa-független!
-        if self._preset_mode == PRESET_BOOST:
-            return float(shared["overheat_boost"])
-        # Minden más módnál csak kedvező árszabású időszakban fűtünk túl
+        # Minden módnál (beleértve a Boost-ot is) csak kedvező árszabású időszakban fűtünk túl
         if not self._is_cheap_power:
             return 0.0
+        if self._preset_mode == PRESET_BOOST:
+            return float(shared["overheat_boost"])
         return float(shared["overheat"])
 
     @property
