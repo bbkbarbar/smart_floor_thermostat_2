@@ -19,6 +19,10 @@ from .const import (
     CONF_MIN_TEMP,
     CONF_NAME,
     CONF_OVERHEAT,
+    CONF_OVERHEAT_MIN,
+    CONF_OVERHEAT_MAX,
+    CONF_OVERHEAT_BOOST_MIN,
+    CONF_OVERHEAT_BOOST_MAX,
     CONF_SENSOR,
     CONF_TARGET_TEMP_STEP,
     DEFAULT_COLD_TOLERANCE,
@@ -28,6 +32,10 @@ from .const import (
     DEFAULT_MIN_TEMP,
     DEFAULT_NAME,
     DEFAULT_OVERHEAT,
+    DEFAULT_OVERHEAT_MIN,
+    DEFAULT_OVERHEAT_MAX,
+    DEFAULT_OVERHEAT_BOOST_MIN,
+    DEFAULT_OVERHEAT_BOOST_MAX,
     DEFAULT_TARGET_TEMP_STEP,
 )
 
@@ -51,6 +59,22 @@ def _build_schema(defaults: dict[str, Any]) -> vol.Schema:
             vol.Required(
                 CONF_OVERHEAT,
                 default=defaults.get(CONF_OVERHEAT, DEFAULT_OVERHEAT),
+            ): vol.Coerce(float),
+            vol.Required(
+                CONF_OVERHEAT_MIN,
+                default=defaults.get(CONF_OVERHEAT_MIN, DEFAULT_OVERHEAT_MIN),
+            ): vol.Coerce(float),
+            vol.Required(
+                CONF_OVERHEAT_MAX,
+                default=defaults.get(CONF_OVERHEAT_MAX, DEFAULT_OVERHEAT_MAX),
+            ): vol.Coerce(float),
+            vol.Required(
+                CONF_OVERHEAT_BOOST_MIN,
+                default=defaults.get(CONF_OVERHEAT_BOOST_MIN, DEFAULT_OVERHEAT_BOOST_MIN),
+            ): vol.Coerce(float),
+            vol.Required(
+                CONF_OVERHEAT_BOOST_MAX,
+                default=defaults.get(CONF_OVERHEAT_BOOST_MAX, DEFAULT_OVERHEAT_BOOST_MAX),
             ): vol.Coerce(float),
             vol.Required(
                 CONF_COLD_TOLERANCE,
@@ -86,9 +110,13 @@ def _build_schema(defaults: dict[str, Any]) -> vol.Schema:
     )
 
 
-def _validate_temp_range(user_input: dict[str, Any]) -> dict[str, str]:
+def _validate_ranges(user_input: dict[str, Any]) -> dict[str, str]:
     errors: dict[str, str] = {}
     if float(user_input[CONF_MIN_TEMP]) >= float(user_input[CONF_MAX_TEMP]):
+        errors["base"] = "invalid_temp_range"
+    elif float(user_input[CONF_OVERHEAT_MIN]) >= float(user_input[CONF_OVERHEAT_MAX]):
+        errors["base"] = "invalid_temp_range"
+    elif float(user_input[CONF_OVERHEAT_BOOST_MIN]) >= float(user_input[CONF_OVERHEAT_BOOST_MAX]):
         errors["base"] = "invalid_temp_range"
     return errors
 
@@ -101,7 +129,7 @@ class SmartFloorThermostatConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     async def async_step_user(self, user_input: dict[str, Any] | None = None):
         errors: dict[str, str] = {}
         if user_input is not None:
-            errors = _validate_temp_range(user_input)
+            errors = _validate_ranges(user_input)
             if not errors:
                 return self.async_create_entry(
                     title=user_input[CONF_NAME],
@@ -131,7 +159,7 @@ class SmartFloorThermostatOptionsFlowHandler(config_entries.OptionsFlow):
         current = {**self._config_entry.data, **self._config_entry.options}
 
         if user_input is not None:
-            errors = _validate_temp_range(user_input)
+            errors = _validate_ranges(user_input)
             if not errors:
                 return self.async_create_entry(title="", data=user_input)
 

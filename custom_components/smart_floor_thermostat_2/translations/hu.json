@@ -15,6 +15,10 @@
           "min_cycle_duration": "Minimális kapcsolási időköz (másodperc)",
           "min_temp": "Minimum célhőmérséklet (°C)",
           "max_temp": "Maximum célhőmérséklet (°C)",
+          "overheat_min": "Overheating minimum (csúszka) (°C)",
+          "overheat_max": "Overheating maximum (csúszka) (°C)",
+          "overheat_boost_min": "Boost overheating minimum (csúszka) (°C)",
+          "overheat_boost_max": "Boost overheating maximum (csúszka) (°C)",
           "target_temp_step": "Hőmérséklet lépésköz (°C)"
         }
       }

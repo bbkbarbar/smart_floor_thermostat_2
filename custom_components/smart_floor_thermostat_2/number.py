@@ -7,7 +7,18 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
 
-from .const import DOMAIN, CONF_NAME
+from .const import (
+    DOMAIN,
+    CONF_NAME,
+    CONF_OVERHEAT_MIN,
+    CONF_OVERHEAT_MAX,
+    CONF_OVERHEAT_BOOST_MIN,
+    CONF_OVERHEAT_BOOST_MAX,
+    DEFAULT_OVERHEAT_MIN,
+    DEFAULT_OVERHEAT_MAX,
+    DEFAULT_OVERHEAT_BOOST_MIN,
+    DEFAULT_OVERHEAT_BOOST_MAX,
+)
 
 
 async def async_setup_entry(
@@ -17,21 +28,37 @@ async def async_setup_entry(
 ) -> None:
     cfg = {**entry.data, **entry.options}
     name = cfg[CONF_NAME]
+
+    oh_min = float(cfg.get(CONF_OVERHEAT_MIN, DEFAULT_OVERHEAT_MIN))
+    oh_max = float(cfg.get(CONF_OVERHEAT_MAX, DEFAULT_OVERHEAT_MAX))
+    boost_min = float(cfg.get(CONF_OVERHEAT_BOOST_MIN, DEFAULT_OVERHEAT_BOOST_MIN))
+    boost_max = float(cfg.get(CONF_OVERHEAT_BOOST_MAX, DEFAULT_OVERHEAT_BOOST_MAX))
+
     async_add_entities(
         [
-            OverheatNumber(hass, entry.entry_id, name, "overheat", "Overheating", 0.0, 5.0),
-            OverheatNumber(hass, entry.entry_id, name, "overheat_boost", "Boost overheating", 0.0, 5.0),
+            OverheatNumber(
+                hass, entry.entry_id, name, "overheat", "Overheating", oh_min, oh_max
+            ),
+            OverheatNumber(
+                hass,
+                entry.entry_id,
+                name,
+                "overheat_boost",
+                "Boost overheating",
+                boost_min,
+                boost_max,
+            ),
         ]
     )
 
 
 class OverheatNumber(NumberEntity, RestoreEntity):
-    """UI-ról állítható overheating érték."""
+    """UI-ról állítható overheating érték (slider)."""
 
     _attr_has_entity_name = True
     _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
     _attr_native_step = 0.1
-    _attr_mode = NumberMode.BOX
+    _attr_mode = NumberMode.SLIDER
 
     def __init__(
         self,
@@ -64,6 +91,8 @@ class OverheatNumber(NumberEntity, RestoreEntity):
         if (last_state := await self.async_get_last_state()) is not None:
             try:
                 val = float(last_state.state)
+                # Biztonsági korlátozás az új min/max határok közé
+                val = max(self._attr_native_min_value, min(self._attr_native_max_value, val))
                 self.hass.data[DOMAIN][self._entry_id][self._key] = val
             except (ValueError, TypeError):
                 pass
