@@ -1,0 +1,60 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Okos padlófűtés termosztát",
+        "description": "Add meg a vezérléshez használt entitásokat és a túlfűtési (overheating) paramétereket.",
+        "data": {
+          "name": "Termosztát neve",
+          "target_sensor": "Hőmérséklet-szenzor",
+          "heater": "Kazán kapcsoló (switch / input_boolean)",
+          "cheap_power_sensor": "Kedvező árszabású időszak jelző (binary_sensor)",
+          "overheat": "Alapértelmezett overheating (°C)",
+          "cold_tolerance": "Bekapcsolási hiszterézis / cold_tolerance (°C)",
+          "hot_tolerance": "Kikapcsolási hiszterézis / hot_tolerance (°C)",
+          "min_cycle_duration": "Minimális kapcsolási időköz (másodperc)",
+          "min_temp": "Minimum célhőmérséklet (°C)",
+          "max_temp": "Maximum célhőmérséklet (°C)",
+          "target_temp_step": "Hőmérséklet lépésköz (°C)"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Beállítások módosítása",
+        "data": {
+          "name": "Termosztát neve",
+          "target_sensor": "Hőmérséklet-szenzor",
+          "heater": "Kazán kapcsoló (switch / input_boolean)",
+          "cheap_power_sensor": "Kedvező árszabású időszak jelző (binary_sensor)",
+          "overheat": "Alapértelmezett overheating (°C)",
+          "cold_tolerance": "Bekapcsolási hiszterézis / cold_tolerance (°C)",
+          "hot_tolerance": "Kikapcsolási hiszterézis / hot_tolerance (°C)",
+          "min_cycle_duration": "Minimális kapcsolási időköz (másodperc)",
+          "min_temp": "Minimum célhőmérséklet (°C)",
+          "max_temp": "Maximum célhőmérséklet (°C)",
+          "target_temp_step": "Hőmérséklet lépésköz (°C)"
+        }
+      }
+    }
+  },
+  "error": {
+    "invalid_temp_range": "A minimum hőmérsékletnek kisebbnek kell lennie a maximum hőmérsékletnél!"
+  },
+  "entity": {
+    "climate": {
+      "smart_floor_thermostat": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "none": "Normál üzem",
+              "boost": "Boost (kézi túlfűtés)"
+            }
+          }
+        }
+      }
+    }
+  }
+}
