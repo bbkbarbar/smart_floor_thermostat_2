@@ -1,7 +1,7 @@
 # Smart Floor Thermostat 2
 
 <p align="center">
-  <img src="custom_components/smart_floor_thermostat/brand/icon.png" alt="Smart Floor Thermostat logo" width="128">
+  <img src="custom_components/smart_floor_thermostat_2/brand/icon.png" alt="Smart Floor Thermostat logo" width="128">
 </p>
 
 Egyéni Home Assistant integráció padlófűtés vezérléséhez, kedvező árszabású időszak alapú túlfűtéssel (`overheat`) és külső automatizmusokból szabadon állítható paraméterekkel.
