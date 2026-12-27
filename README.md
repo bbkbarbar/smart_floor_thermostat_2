@@ -97,3 +97,4 @@ target:
 * Hozzáadva a sensor.<nev>_effektiv_celhomerseklet entitás az aktuális számított célhőmérséklet követéséhez.
 * A number entitások BOX helyett SLIDER módban jelennek meg, a config_flow-ban állítható min/max határokkal.
 * Hozzáadva a number.<nev>_normal_overheating tároló és a button.<nev>_normal_tulfutes_visszaallitasa gomb az egyszerű automatizáláshoz.
+* v2.0.6: Eco -mód hozzáadása
