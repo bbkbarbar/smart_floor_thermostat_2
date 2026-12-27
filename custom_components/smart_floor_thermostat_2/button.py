@@ -26,7 +26,7 @@ class ResetOverheatButton(ButtonEntity):
     """Visszaállítja az aktuális overheating értéket a normál értékre."""
 
     _attr_has_entity_name = True
-    _attr_name = "Normál túlfűtés visszaállítása"
+    _attr_translation_key = "reset_overheat"
     _attr_icon = "mdi:restore"
 
     def __init__(

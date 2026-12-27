@@ -37,14 +37,13 @@ async def async_setup_entry(
     async_add_entities(
         [
             OverheatNumber(
-                hass, entry.entry_id, name, "overheat", "Overheating", oh_min, oh_max
+                hass, entry.entry_id, name, "overheat", oh_min, oh_max
             ),
             OverheatNumber(
                 hass,
                 entry.entry_id,
                 name,
                 "overheat_normal",
-                "Normál overheating",
                 oh_min,
                 oh_max,
             ),
@@ -53,7 +52,6 @@ async def async_setup_entry(
                 entry.entry_id,
                 name,
                 "overheat_boost",
-                "Boost overheating",
                 boost_min,
                 boost_max,
             ),
@@ -75,7 +73,6 @@ class OverheatNumber(NumberEntity, RestoreEntity):
         entry_id: str,
         device_name: str,
         key: str,
-        friendly_name: str,
         min_val: float,
         max_val: float,
     ) -> None:
@@ -83,7 +80,7 @@ class OverheatNumber(NumberEntity, RestoreEntity):
         self._entry_id = entry_id
         self._key = key
         self._attr_unique_id = f"{entry_id}_{key}"
-        self._attr_name = friendly_name
+        self._attr_translation_key = key
         self._attr_native_min_value = min_val
         self._attr_native_max_value = max_val
         self._attr_device_info = {

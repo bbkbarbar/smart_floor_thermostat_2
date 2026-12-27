@@ -31,7 +31,7 @@ class EffectiveTargetSensor(SensorEntity):
     """A termosztát aktuális, túlfűtéssel korrigált célhőmérséklete."""
 
     _attr_has_entity_name = True
-    _attr_name = "Effektív célhőmérséklet"
+    _attr_translation_key = "effective_target"
     _attr_device_class = SensorDeviceClass.TEMPERATURE
     _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
