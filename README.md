@@ -57,4 +57,33 @@ A komponens a következő entitásokat hozza létre:
 
 ## Beállítás
 
-1. Lépj a **Beállítások → Eszközök és szolgáltatások → Integráció hozzáad
+1. Lépj a **Beállítások → Eszközök és szolgáltatások → Integráció hozzáadása** menübe.
+2. Keresd ki a **Smart Floor Thermostat 2** integrációt.
+3. Add meg a szükséges adatokat:
+   * **Termosztát neve**
+   * **Hőmérséklet-szenzor** (`sensor`)
+   * **Kazán kapcsoló** (`switch` vagy `input_boolean`)
+   * **Kedvező árszabású időszak jelző** (`binary_sensor`, opcionális)
+   * **Alapértelmezett overheating (°C)**
+   * **Overheating minimum / maximum (csúszka) (°C)**
+   * **Boost overheating minimum / maximum (csúszka) (°C)**
+   * **cold_tolerance / hot_tolerance (°C)**
+   * **Minimális kapcsolási időköz (mp)**
+   * **Min / Max célhőmérséklet és lépésköz**
+
+## Használat automatizmusokkal
+
+### Túlfűtés ideiglenes módosítása (pl. éjszakára csökkentés)
+```yaml
+action: number.set_value
+target:
+  entity_id: number.padlofutes_overheating
+data:
+  value: 0.3
+
+
+### Túlfűtés visszaállítása a normál érétkre (pl. éjszaka hűvösebb periódus végén)
+```yaml
+action: button.press
+target:
+  entity_id: button.padlofutes_normal_tulfutes_visszaallitasa
