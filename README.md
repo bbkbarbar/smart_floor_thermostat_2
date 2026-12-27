@@ -89,8 +89,8 @@ target:
   entity_id: button.padlofutes_normal_tulfutes_visszaallitasa
 ```
 
-##Változásnapló (Changelog)
-###v2.0.0
+## Változásnapló (Changelog)
+### v2.0.0
 * Külön repóba és domain alá szervezve: smart_floor_thermostat_2 (https://github.com/bbkbarbar/smart_floor_thermostat_2).
 * Eltávolítva a beépített éjszakai/nappali időablak-kezelés (time.py, night_start, night_end, overheat_day, overheat_night).
 * Boost mód pontosítása: A cheap_power_sensor ellenőrzése a Boost módra is vonatkozik (csak kedvező tarifánál fűt túl).
