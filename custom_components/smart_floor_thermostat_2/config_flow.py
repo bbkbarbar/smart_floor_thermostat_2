@@ -25,6 +25,7 @@ from .const import (
     CONF_OVERHEAT_BOOST_MAX,
     CONF_SENSOR,
     CONF_TARGET_TEMP_STEP,
+    CONF_ECO_TEMP,
     DEFAULT_COLD_TOLERANCE,
     DEFAULT_HOT_TOLERANCE,
     DEFAULT_MAX_TEMP,
@@ -37,6 +38,7 @@ from .const import (
     DEFAULT_OVERHEAT_BOOST_MIN,
     DEFAULT_OVERHEAT_BOOST_MAX,
     DEFAULT_TARGET_TEMP_STEP,
+    DEFAULT_ECO_TEMP,
 )
 
 
@@ -105,6 +107,10 @@ def _build_schema(defaults: dict[str, Any]) -> vol.Schema:
             vol.Required(
                 CONF_TARGET_TEMP_STEP,
                 default=defaults.get(CONF_TARGET_TEMP_STEP, DEFAULT_TARGET_TEMP_STEP),
+            ): vol.Coerce(float),
+            vol.Required(
+                CONF_ECO_TEMP,
+                default=defaults.get(CONF_ECO_TEMP, DEFAULT_ECO_TEMP),
             ): vol.Coerce(float),
         }
     )

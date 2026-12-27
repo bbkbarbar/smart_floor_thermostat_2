@@ -10,16 +10,17 @@
           "heater": "Kazán kapcsoló (switch / input_boolean)",
           "cheap_power_sensor": "Kedvező árszabású időszak jelző (binary_sensor)",
           "overheat": "Alapértelmezett overheating (°C)",
+          "overheat_min": "Overheating minimum (csúszka) (°C)",
+          "overheat_max": "Overheating maximum (csúszka) (°C)",
+          "overheat_boost_min": "Boost overheating minimum (csúszka) (°C)",
+          "overheat_boost_max": "Boost overheating maximum (csúszka) (°C)",
           "cold_tolerance": "Bekapcsolási hiszterézis / cold_tolerance (°C)",
           "hot_tolerance": "Kikapcsolási hiszterézis / hot_tolerance (°C)",
           "min_cycle_duration": "Minimális kapcsolási időköz (másodperc)",
           "min_temp": "Minimum célhőmérséklet (°C)",
           "max_temp": "Maximum célhőmérséklet (°C)",
-          "overheat_min": "Overheating minimum (csúszka) (°C)",
-          "overheat_max": "Overheating maximum (csúszka) (°C)",
-          "overheat_boost_min": "Boost overheating minimum (csúszka) (°C)",
-          "overheat_boost_max": "Boost overheating maximum (csúszka) (°C)",
-          "target_temp_step": "Hőmérséklet lépésköz (°C)"
+          "target_temp_step": "Hőmérséklet lépésköz (°C)",
+          "eco_temp": "ECO célhőmérséklet (°C)"
         }
       }
     }
@@ -34,12 +35,17 @@
           "heater": "Kazán kapcsoló (switch / input_boolean)",
           "cheap_power_sensor": "Kedvező árszabású időszak jelző (binary_sensor)",
           "overheat": "Alapértelmezett overheating (°C)",
+          "overheat_min": "Overheating minimum (csúszka) (°C)",
+          "overheat_max": "Overheating maximum (csúszka) (°C)",
+          "overheat_boost_min": "Boost overheating minimum (csúszka) (°C)",
+          "overheat_boost_max": "Boost overheating maximum (csúszka) (°C)",
           "cold_tolerance": "Bekapcsolási hiszterézis / cold_tolerance (°C)",
           "hot_tolerance": "Kikapcsolási hiszterézis / hot_tolerance (°C)",
           "min_cycle_duration": "Minimális kapcsolási időköz (másodperc)",
           "min_temp": "Minimum célhőmérséklet (°C)",
           "max_temp": "Maximum célhőmérséklet (°C)",
-          "target_temp_step": "Hőmérséklet lépésköz (°C)"
+          "target_temp_step": "Hőmérséklet lépésköz (°C)",
+          "eco_temp": "ECO célhőmérséklet (°C)"
         }
       }
     }
@@ -54,6 +60,7 @@
           "preset_mode": {
             "state": {
               "none": "Normál üzem",
+              "eco": "Eco",
               "boost": "Boost (kézi túlfűtés)"
             }
           }

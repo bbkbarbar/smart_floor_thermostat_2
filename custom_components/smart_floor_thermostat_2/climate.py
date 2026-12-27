@@ -10,6 +10,7 @@ from homeassistant.components.climate import (
     HVACAction,
     HVACMode,
     PRESET_BOOST,
+    PRESET_ECO,
     PRESET_NONE,
 )
 from homeassistant.config_entries import ConfigEntry
@@ -36,6 +37,7 @@ from .const import (
     DOMAIN,
     CONF_CHEAP_POWER_SENSOR,
     CONF_COLD_TOLERANCE,
+    CONF_ECO_TEMP,
     CONF_HEATER,
     CONF_HOT_TOLERANCE,
     CONF_MAX_TEMP,
@@ -44,6 +46,7 @@ from .const import (
     CONF_NAME,
     CONF_SENSOR,
     CONF_TARGET_TEMP_STEP,
+    DEFAULT_ECO_TEMP,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -59,10 +62,10 @@ async def async_setup_entry(
 
 
 class SmartFloorThermostat(ClimateEntity, RestoreEntity):
-    """Okos padlófűtés termosztát kedvező árszabású időszak és Boost preset kezeléssel."""
+    """Okos padlófűtés termosztát kedvező árszabású időszak, Eco és Boost preset kezeléssel."""
 
     _attr_has_entity_name = True
-    _attr_translation_key = "smart_floor_thermostat_2"
+    _attr_translation_key = "smart_floor_thermostat"
     _attr_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_hvac_modes = [HVACMode.AUTO, HVACMode.HEAT, HVACMode.OFF]
     _attr_supported_features = (
@@ -70,6 +73,7 @@ class SmartFloorThermostat(ClimateEntity, RestoreEntity):
     )
     _attr_preset_modes = [
         PRESET_NONE,
+        PRESET_ECO,
         PRESET_BOOST,
     ]
 
@@ -87,6 +91,7 @@ class SmartFloorThermostat(ClimateEntity, RestoreEntity):
         self._heater_entity_id: str = cfg[CONF_HEATER]
         self._cheap_power_entity_id: str | None = cfg.get(CONF_CHEAP_POWER_SENSOR)
 
+        self._eco_temp: float = float(cfg.get(CONF_ECO_TEMP, DEFAULT_ECO_TEMP))
         self._cold_tolerance: float = float(cfg[CONF_COLD_TOLERANCE])
         self._hot_tolerance: float = float(cfg[CONF_HOT_TOLERANCE])
         self._min_temp: float = float(cfg[CONF_MIN_TEMP])
@@ -97,6 +102,7 @@ class SmartFloorThermostat(ClimateEntity, RestoreEntity):
 
         self._cur_temp: float | None = None
         self._target_temp: float = 22.0
+        self._saved_target_temp: float | None = None
         self._enabled: bool = True
         self._preset_mode: str = PRESET_NONE
         self._last_switch_time: datetime | None = None
@@ -112,6 +118,8 @@ class SmartFloorThermostat(ClimateEntity, RestoreEntity):
                 self._enabled = True
             if (temp := old_state.attributes.get(ATTR_TEMPERATURE)) is not None:
                 self._target_temp = float(temp)
+            if (saved_temp := old_state.attributes.get("saved_target_temp")) is not None:
+                self._saved_target_temp = float(saved_temp)
             if (preset := old_state.attributes.get("preset_mode")) in self._attr_preset_modes:
                 self._preset_mode = preset
 
@@ -207,6 +215,7 @@ class SmartFloorThermostat(ClimateEntity, RestoreEntity):
             "effective_target": self._effective_target,
             "active_overheat": self._active_overheat,
             "cheap_power_active": self._is_cheap_power,
+            "saved_target_temp": self._saved_target_temp,
         }
 
     def _sync_effective_target(self) -> None:
@@ -232,6 +241,8 @@ class SmartFloorThermostat(ClimateEntity, RestoreEntity):
         if (temp := kwargs.get(ATTR_TEMPERATURE)) is None:
             return
         self._target_temp = float(temp)
+        if self._preset_mode != PRESET_ECO:
+            self._saved_target_temp = self._target_temp
         await self._async_control_heating(force=True)
         self._sync_effective_target()
         self.async_write_ha_state()
@@ -239,6 +250,16 @@ class SmartFloorThermostat(ClimateEntity, RestoreEntity):
     async def async_set_preset_mode(self, preset_mode: str) -> None:
         if preset_mode not in self._attr_preset_modes:
             return
+        if preset_mode == self._preset_mode:
+            return
+
+        if preset_mode == PRESET_ECO:
+            self._saved_target_temp = self._target_temp
+            self._target_temp = self._eco_temp
+        elif self._preset_mode == PRESET_ECO:
+            if self._saved_target_temp is not None:
+                self._target_temp = self._saved_target_temp
+
         self._preset_mode = preset_mode
         await self._async_control_heating(force=True)
         self._sync_effective_target()
