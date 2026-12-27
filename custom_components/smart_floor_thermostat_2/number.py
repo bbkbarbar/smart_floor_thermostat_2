@@ -3,7 +3,7 @@ from __future__ import annotations
 from homeassistant.components.number import NumberEntity, NumberMode
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import UnitOfTemperature
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
 
@@ -38,6 +38,15 @@ async def async_setup_entry(
         [
             OverheatNumber(
                 hass, entry.entry_id, name, "overheat", "Overheating", oh_min, oh_max
+            ),
+            OverheatNumber(
+                hass,
+                entry.entry_id,
+                name,
+                "overheat_normal",
+                "Normál overheating",
+                oh_min,
+                oh_max,
             ),
             OverheatNumber(
                 hass,
@@ -91,11 +100,22 @@ class OverheatNumber(NumberEntity, RestoreEntity):
         if (last_state := await self.async_get_last_state()) is not None:
             try:
                 val = float(last_state.state)
-                # Biztonsági korlátozás az új min/max határok közé
                 val = max(self._attr_native_min_value, min(self._attr_native_max_value, val))
                 self.hass.data[DOMAIN][self._entry_id][self._key] = val
             except (ValueError, TypeError):
                 pass
+        self.hass.data[DOMAIN][self._entry_id]["number_callbacks"].append(
+            self._async_refresh_state
+        )
+
+    async def async_will_remove_from_hass(self) -> None:
+        shared = self.hass.data.get(DOMAIN, {}).get(self._entry_id)
+        if shared and self._async_refresh_state in shared["number_callbacks"]:
+            shared["number_callbacks"].remove(self._async_refresh_state)
+
+    @callback
+    def _async_refresh_state(self) -> None:
+        self.async_write_ha_state()
 
     async def async_set_native_value(self, value: float) -> None:
         self.hass.data[DOMAIN][self._entry_id][self._key] = float(value)

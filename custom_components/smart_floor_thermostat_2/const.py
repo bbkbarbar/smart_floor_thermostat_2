@@ -6,6 +6,7 @@ CONF_HEATER = "heater"
 CONF_CHEAP_POWER_SENSOR = "cheap_power_sensor"
 
 CONF_OVERHEAT = "overheat"
+CONF_OVERHEAT_NORMAL = "overheat_normal"
 CONF_OVERHEAT_MIN = "overheat_min"
 CONF_OVERHEAT_MAX = "overheat_max"
 
@@ -22,6 +23,7 @@ CONF_TARGET_TEMP_STEP = "target_temp_step"
 
 DEFAULT_NAME = "Padlófűtés"
 DEFAULT_OVERHEAT = 0.5
+DEFAULT_OVERHEAT_NORMAL = 0.5
 DEFAULT_OVERHEAT_MIN = 0.0
 DEFAULT_OVERHEAT_MAX = 2.0
 
