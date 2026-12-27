@@ -80,10 +80,11 @@ target:
   entity_id: number.padlofutes_overheating
 data:
   value: 0.3
-
+```
 
 ### Túlfűtés visszaállítása a normál érétkre (pl. éjszaka hűvösebb periódus végén)
 ```yaml
 action: button.press
 target:
   entity_id: button.padlofutes_normal_tulfutes_visszaallitasa
+```
