@@ -82,7 +82,7 @@ data:
   value: 0.3
 ```
 
-### Túlfűtés visszaállítása a normál érétkre (pl. éjszaka hűvösebb periódus végén)
+### Túlfűtés visszaállítása a normál értékre (pl. éjszaka hűvösebb periódus végén)
 ```yaml
 action: button.press
 target:
